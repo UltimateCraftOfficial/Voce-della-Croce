@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Voce della Croce - Redazione Imperiale</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
+        
+        :root {
+            --vintage-bg: #f4ecd8;
+            --vintage-paper: #fdf6e3;
+            --imperial-red: #8b0000;
+            --ink-black: #2c2421;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background-color: var(--vintage-bg);
+            color: var(--ink-black);
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #e5dcc3; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--imperial-red); border-radius: 10px; }
+        
+        .vintage-card {
+            background: var(--vintage-paper);
+            border-radius: 2px;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+            border: 1px solid #d3c6a3;
+        }
+
+        .btn-imperial {
+            background-color: var(--imperial-red);
+            color: white;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 900;
+            border: 1px solid #5e0000;
+        }
+        .btn-imperial:hover {
+            background-color: #5e0000;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(139, 0, 0, 0.3);
+        }
+        
+        .input-vintage {
+            background: rgba(255,255,255,0.2);
+            border-bottom: 2px solid #d3c6a3;
+            transition: all 0.3s;
+            border-radius: 0;
+        }
+        .input-vintage:focus {
+            border-bottom-color: var(--imperial-red);
+            outline: none;
+            background: rgba(255,255,255,0.5);
+        }
+
+        .image-preview {
+            max-height: 180px;
+            object-fit: contain;
+            border: 3px solid white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            display: none;
+        }
+
+        .label-style {
+            font-size: 0.7rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--imperial-red);
+            margin-bottom: 0.2rem;
+            display: block;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <header class="mb-12 text-center border-b-4 border-double border-black pb-8">
+            <h1 class="text-6xl font-black text-black mb-2 italic tracking-tighter">La Voce della Croce</h1>
+            <p class="text-sm font-bold uppercase tracking-[0.5em] text-red-900">Giornale Ufficiale della Croce d'Acciaio</p>
+        </header>
+
+        <!-- Area Parsing -->
+        <div class="vintage-card p-6 mb-10 border-l-8 border-red-900">
+            <h2 class="text-lg font-black mb-4 flex items-center uppercase italic">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                Archivio Redazionale (Parsing)
+            </h2>
+            <textarea id="quickPaste" class="w-full h-20 p-4 text-sm input-vintage mb-4 custom-scrollbar bg-transparent" placeholder="np:title, np:subtitle, np:content..."></textarea>
+            <button onclick="parseContent()" class="px-10 py-2 btn-imperial text-xs">Decifra Testo</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- COLONNA SINISTRA -->
+            <div class="lg:col-span-5 space-y-8">
+                <div class="vintage-card p-8">
+                    <h3 class="font-black text-red-900 mb-6 border-b border-red-100 pb-2 text-xs uppercase tracking-widest">Intestazione Imperiale</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="label-style">Titolo Articolo (#)</label>
+                            <input type="text" id="title" class="w-full p-2 input-vintage font-bold text-lg" placeholder="Inserisci titolo...">
+                        </div>
+                        <div>
+                            <label class="label-style">Sottotitolo (##)</label>
+                            <input type="text" id="subtitle" class="w-full p-2 input-vintage italic text-sm" placeholder="Inserisci sottotitolo...">
+                        </div>
+                        <div>
+                            <label class="label-style">Fonte (📄)</label>
+                            <input type="text" id="journalSource" class="w-full p-2 input-vintage text-sm font-bold" value="La Voce della Croce">
+                        </div>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="label-style">Luogo (📍)</label>
+                                <input type="text" id="location" class="w-full p-2 input-vintage text-sm" placeholder="Ferranova (FRNV)">
+                            </div>
+                            <div>
+                                <label class="label-style">Hashtags</label>
+                                <input type="text" id="hashtags" class="w-full p-2 input-vintage text-sm" placeholder="#VoceDellaCroce">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timestamp -->
+                <div class="vintage-card p-8 bg-[#fdfaf1]">
+                    <h3 class="label-style flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Datazione (📆)
+                    </h3>
+                    <div class="flex gap-2 mt-4">
+                        <input type="datetime-local" id="tsDate" class="flex-grow p-2 input-vintage text-xs bg-transparent">
+                        <select id="tsStyle" class="p-2 input-vintage text-[10px] font-bold uppercase" onchange="updateTS()">
+                            <option value="f" selected>Data/Ora</option>
+                            <option value="R">Tempo Relativo</option>
+                        </select>
+                    </div>
+                    <div id="tsPreview" class="mt-2 text-[10px] font-mono text-center text-red-800 bg-red-50 p-1 border border-red-100"></div>
+                </div>
+
+                <div class="vintage-card p-8">
+                    <h3 class="label-style">Autori & Topic</h3>
+                    <div id="authorsList" class="space-y-2 mb-4"></div>
+                    <div id="topicsList" class="grid grid-cols-2 gap-2"></div>
+                </div>
+            </div>
+
+            <!-- COLONNA DESTRA -->
+            <div class="lg:col-span-7 space-y-8">
+                <div class="vintage-card p-8 flex flex-col min-h-[480px]">
+                    <h3 class="label-style">Corpo del Testo (Embed 1)</h3>
+                    <textarea id="content" class="flex-grow w-full p-5 input-vintage text-base leading-relaxed custom-scrollbar bg-transparent italic" placeholder="Redigi l'articolo..."></textarea>
+                </div>
+
+                <div class="vintage-card p-8">
+                    <h3 class="label-style italic">Copyright & Legali</h3>
+                    <textarea id="copyright" class="w-full p-2 text-[10px] input-vintage h-16 bg-transparent">La Voce della Croce - Copyright - All Rights Reserved - 2024-2025</textarea>
+                </div>
+
+                <div class="vintage-card p-8">
+                    <h3 class="label-style uppercase">Media & Documenti</h3>
+                    <div class="flex gap-6 mb-4 text-[11px] font-black italic">
+                        <label class="cursor-pointer flex items-center"><input type="radio" name="imgMethod" value="url" checked onchange="toggleImgInput()" class="mr-2"> LINK ESTERNO</label>
+                        <label class="cursor-pointer flex items-center"><input type="radio" name="imgMethod" value="file" onchange="toggleImgInput()" class="mr-2"> CARICAMENTO FILE</label>
+                    </div>
+                    <div id="urlInputContainer"><input type="text" id="imageUrl" oninput="updatePreview()" class="w-full p-2 input-vintage text-xs" placeholder="https://..."></div>
+                    <div id="fileInputContainer" class="hidden"><input type="file" id="imageFile" onchange="updatePreview()" class="text-xs"></div>
+                    <div class="mt-4 p-4 border-2 border-double border-[#d3c6a3] flex justify-center bg-[#fdfaf1]">
+                        <img id="imagePreview" src="#" class="image-preview">
+                        <span id="previewPlaceholder" class="text-[10px] text-[#d3c6a3] font-black uppercase tracking-widest">Nessun Media</span>
+                    </div>
+                </div>
+
+                <button onclick="publish()" id="sendBtn" class="w-full py-8 btn-imperial text-3xl active:scale-[0.98] shadow-lg flex items-center justify-center">
+                    <span id="btnText">Dirama Articolo</span>
+                    <span id="btnLoader" class="hidden ml-4 animate-spin">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                    </span>
+                </button>
+                <div id="statusMessage" class="hidden p-4 rounded-sm text-center font-black text-xs uppercase border mt-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const WEB_MAIN = "https://discord.com/api/webhooks/1405534108670627850/jKTIRv1-dDn2Hw_0riAvCq6__HNuz0jF2dZ8VNcenHO6tlgx3F6y1sEg05U8Fh8XiSTr";
+        const WEB_ARCH = "https://discord.com/api/webhooks/1484830827530424372/0gDHgt_APA3ptlXn6t6WyTEr2i7KiMNsrtMB-Cvf655-5fOC2ckkiC2QIWNRH98Q_fBe";
+
+        const AUTHORS = ["Fiorenzo Strumble", "Elviro Coruz", "Breddo Pagno", "Sebastian Synclaire", "Giovi09Cesa"];
+        const TOPICS = ["Notizie", "Attualità", "Cultura", "Politica", "Militare", "Economia"];
+        const RED_COLOR = 10027008; // #990000 Rosso Imperiale
+        const ROLE_ID = "1133318954841014362";
+
+        window.onload = () => {
+            const authDiv = document.getElementById('authorsList');
+            AUTHORS.forEach(a => authDiv.innerHTML += `<label class="flex items-center space-x-2 p-2 bg-red-50/50 border border-red-100 rounded text-[11px] font-bold text-red-900 cursor-pointer hover:bg-red-100 transition"><input type="checkbox" name="author" value="${a}"> <span>${a}</span></label>`);
+            const topDiv = document.getElementById('topicsList');
+            TOPICS.forEach(t => topDiv.innerHTML += `<label class="flex items-center space-x-2 p-2 bg-stone-100 border border-stone-200 rounded text-[10px] font-bold text-stone-600 cursor-pointer hover:bg-stone-200 transition"><input type="checkbox" name="topic" value="${t}"> <span>${t}</span></label>`);
+            
+            const n = new Date(); n.setMinutes(n.getMinutes() - n.getTimezoneOffset());
+            document.getElementById('tsDate').value = n.toISOString().slice(0, 16);
+            setInterval(updateTS, 1000);
+        };
+
+        function updateTS() {
+            const d = document.getElementById('tsDate').value;
+            const s = document.getElementById('tsStyle').value;
+            if(!d) return;
+            const u = Math.floor(new Date(d).getTime() / 1000);
+            document.getElementById('tsPreview').innerText = `<t:${u}:${s}>`;
+        }
+
+        function toggleImgInput() {
+            const m = document.querySelector('input[name="imgMethod"]:checked').value;
+            document.getElementById('urlInputContainer').classList.toggle('hidden', m === 'file');
+            document.getElementById('fileInputContainer').classList.toggle('hidden', m === 'url');
+            resetImg();
+        }
+
+        function updatePreview() {
+            const m = document.querySelector('input[name="imgMethod"]:checked').value;
+            const img = document.getElementById('imagePreview');
+            const ph = document.getElementById('previewPlaceholder');
+            if(m === 'url') {
+                const u = document.getElementById('imageUrl').value;
+                if(u.startsWith('http')) { img.src = u; img.style.display = 'block'; ph.style.display = 'none'; }
+            } else {
+                const f = document.getElementById('imageFile').files[0];
+                if(f) { const r = new FileReader(); r.onload = e => { img.src = e.target.result; img.style.display = 'block'; ph.style.display = 'none'; }; r.readAsDataURL(f); }
+            }
+        }
+
+        function resetImg() {
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('previewPlaceholder').style.display = 'block';
+            document.getElementById('imageUrl').value = '';
+            document.getElementById('imageFile').value = '';
+        }
+
+        function parseContent() {
+            const r = document.getElementById('quickPaste').value;
+            const p = { title: /np:title\s+([\s\S]*?)(?=\s*np:|$)/i, subtitle: /np:subtitle\s+([\s\S]*?)(?=\s*np:|$)/i, hashtags: /np:hashtags\s+([\s\S]*?)(?=\s*np:|$)/i, content: /np:content\s+([\s\S]*?)(?=\s*np:|$)/i };
+            Object.entries(p).forEach(([k, v]) => { const m = r.match(v); if(m) document.getElementById(k).value = m[1].trim(); });
+            showMessage("Analisi completata", "success");
+        }
+
+        async function publish() {
+            const t = document.getElementById('title').value;
+            const st = document.getElementById('subtitle').value;
+            const c = document.getElementById('content').value;
+            const h = document.getElementById('hashtags').value;
+            const l = document.getElementById('location').value;
+            const s = document.getElementById('journalSource').value;
+            const ts = document.getElementById('tsPreview').innerText;
+            const auths = Array.from(document.querySelectorAll('input[name="author"]:checked')).map(x => x.value);
+            const tops = Array.from(document.querySelectorAll('input[name="topic"]:checked')).map(x => x.value);
+            const cp = document.getElementById('copyright').value;
+
+            if(!t || !c) return showMessage("Titolo e Contenuto mancanti", "error");
+            
+            setLoading(true);
+
+            // SCHEMA MESSAGGIO (FEDELE A SCREENSHOT)
+            let msg = `# ${t}\n`;
+            if(st) msg += `## *${st}*\n`;
+            msg += `\n-# ${cp}\n`;
+            if(h) msg += `${h}\n`;
+            msg += `>>> 📆 **Data** - ${ts}\n`;
+            msg += `📍 **Luogo** - ${l || 'Territori Imperiale'}\n`;
+            msg += `🏷️ **Sezione** - ${tops.join(", ") || 'Notizie'}\n`;
+            msg += `📄 **Fonte Giornalistica** - ${s}\n`;
+            msg += `📢 **Menzioni** - <@&${ROLE_ID}>\n`;
+
+            const embeds = [
+                { description: c, color: RED_COLOR }
+            ];
+
+            try {
+                const fd = new FormData();
+                const method = document.querySelector('input[name="imgMethod"]:checked').value;
+                const file = document.getElementById('imageFile').files[0];
+                const url = document.getElementById('imageUrl').value;
+
+                // Gestione Immagine (Embed 2)
+                if(method === 'file' && file) {
+                    embeds.push({ image: { url: 'attachment://media.png' }, color: RED_COLOR });
+                    fd.append('file', file, 'media.png');
+                } else if(url) {
+                    embeds.push({ image: { url: url }, color: RED_COLOR });
+                }
+
+                // Embed Firma Finale
+                embeds.push({ 
+                    description: `*Questo Articolo di giornale è stato composto da* **${auths.join(", ") || 'Redazione Imperiale'}**`, 
+                    color: RED_COLOR 
+                });
+
+                fd.append('payload_json', JSON.stringify({ content: msg, embeds }));
+
+                // Invio Pubblicazione
+                const res1 = await fetch(WEB_MAIN, { method: 'POST', body: fd });
+
+                // Archivio (DOC)
+                const docText = `ARCHIVIO VOCE DELLA CROCE\n\nTitolo: ${t}\nSottotitolo: ${st}\nAutori: ${auths.join(", ")}\n\n${c}`;
+                const afd = new FormData();
+                afd.append('payload_json', JSON.stringify({ content: `💾 **Archivio Storico**: \`${t}\`` }));
+                afd.append('file', new Blob([docText], {type:'text/plain'}), `${t.replace(/ /g,'_')}.doc`);
+                await fetch(WEB_ARCH, { method: 'POST', body: afd });
+
+                if(res1.ok) showMessage("Articolo diramato con successo", "success");
+            } catch(e) { 
+                showMessage("Errore nella diramazione", "error"); 
+            }
+            setLoading(false);
+        }
+
+        function setLoading(isLoading) {
+            const btn = document.getElementById('sendBtn');
+            btn.disabled = isLoading;
+            document.getElementById('btnLoader').classList.toggle('hidden', !isLoading);
+            document.getElementById('btnText').innerText = isLoading ? "Diramazione in corso..." : "Dirama Articolo";
+        }
+
+        function showMessage(msg, type) {
+            const el = document.getElementById('statusMessage');
+            el.innerText = msg.toUpperCase();
+            el.className = `p-4 rounded-sm text-center font-black text-xs uppercase border mt-4 ${type === 'success' ? 'bg-green-100 text-green-800 border-green-200' : 'bg-red-100 text-red-800 border-red-200'}`;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 5000);
+        }
+    </script>
+</body>
+</html>
+
